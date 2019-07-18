@@ -4,9 +4,9 @@
   "main": "src/index.js",
   "license": "MIT",
   "scripts": {
-    "build": "chamber exec find-face/test1 -- webpack --mode production",
-    "build:dev": "chamber exec find-face/test1 -- nodemon -w webpack.config.js --exec webpack",
-    "dev": "chamber exec find-face/test1 -- nodemon -w webpack.config.js -w src/firebase-messaging-sw.js --exec webpack-dev-server --mode development",
+    "build": "node init && chamber exec find-face/test1 -- webpack --mode production",
+    "build:dev": "node init && chamber exec find-face/test1 -- nodemon -w webpack.config.js --exec webpack",
+    "dev": "node init && chamber exec find-face/test1 -- nodemon -w webpack.config.js -w src/firebase-messaging-sw.js --exec webpack-dev-server --mode development",
     "deploy": "chamber exec find-face/test1 -- yarn s3",
     "s3": "aws s3 sync --acl public-read dist/ s3://${WEBAPP_BUCKET}/"
   },
@@ -36,7 +36,7 @@
     "react-dom": "^16.8.6",
     "sass-loader": "^7.1.0",
     "style-loader": "^0.23.1",
-    "webpack": "^4.31.0",
+    "webpack": "^4.36.1",
     "webpack-cli": "^3.3.2",
     "webpack-dev-server": "^3.3.1"
   }
